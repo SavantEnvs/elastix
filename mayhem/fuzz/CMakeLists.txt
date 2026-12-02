@@ -1,0 +1,16 @@
+# Builds the elastix fuzz harnesses against an already-built elastix tree (Elastix_DIR).
+cmake_minimum_required(VERSION 3.16.3)
+project(elastix_fuzz CXX C)
+set(CMAKE_CXX_STANDARD 17)
+find_package(Elastix REQUIRED)
+include(${ELASTIX_USE_FILE})
+
+set(STANDALONE_MAIN "" CACHE FILEPATH "LLVM run-once driver object")
+set(LSAN_OFF "${CMAKE_CURRENT_SOURCE_DIR}/../lsan_off.cc" CACHE FILEPATH "LSan-off hook (mayhem/lsan_off.cc)")
+foreach(h fuzz_parameter_text fuzz_parameter_toml fuzz_parameter_object fuzz_transformix fuzz_point_set fuzz_elastix)
+  add_executable(${h} ${h}.cxx ${LSAN_OFF})
+  target_link_libraries(${h} elastix_lib transformix_lib param)
+  target_link_options(${h} PRIVATE -fsanitize=fuzzer)
+  add_executable(${h}-standalone ${h}.cxx ${LSAN_OFF} ${STANDALONE_MAIN})
+  target_link_libraries(${h}-standalone elastix_lib transformix_lib param)
+endforeach()
