@@ -1,0 +1,8 @@
+Transform = "TranslationTransform"
+NumberOfParameters = 2
+TransformParameters = [1.5, -2.0]
+FixedImageDimension = 2
+UseDirectionCosines = true
+Size = [5, 6]
+Spacing = [1.0, 1.0]
+Metric = "AdvancedNormalizedCorrelation"
