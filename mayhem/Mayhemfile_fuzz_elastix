@@ -1,0 +1,9 @@
+project: savantenvs/elastix
+target: fuzz_elastix
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_elastix/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_elastix
+    libfuzzer: true
+    timeout: 10

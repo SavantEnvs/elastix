@@ -1,0 +1,9 @@
+project: savantenvs/elastix
+target: fuzz_transformix
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_transformix/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_transformix
+    libfuzzer: true
+    timeout: 10
